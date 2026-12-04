@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sigara Azaltma Takibi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #0b1220;
+      --text: #facc15;
+      --muted: #d4af37;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --border: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .motivation-card {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .motivation-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .motivation-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .motivation-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .small-btn {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .small-btn:hover { background: rgba(250, 204, 21, 0.24); }
+
+    h1 { margin: 0; font-size: 22px; color: var(--text); }
+
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .date-pill {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat .label { font-size: 12px; color: var(--muted); }
+    .stat .value { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--text); }
+
+    .progress-wrap {
+      margin-top: 14px;
+      background: var(--card-soft);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .cooldown-box {
+      margin-top: 14px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cooldown-label { font-size: 13px; color: var(--muted); }
+    .cooldown-timer { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.99); }
+
+    .meadow-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 126px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, #1e4635 0%, #143326 62%, #0f241b 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .meadow-btn:hover { filter: brightness(1.06); }
+
+    .meadow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .lamb-group { transform-box: fill-box; transform-origin: center bottom; }
+    .daisy-group { transform-box: fill-box; transform-origin: center; }
+
+    .meadow-btn.celebrate .lamb-left { animation: lambHopLeft 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .meadow-btn.celebrate .lamb-right { animation: lambHopRight 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s; }
+    .meadow-btn.celebrate .daisy-pop { animation: daisyPop 0.75s ease-out; }
+
+    @keyframes lambHopLeft {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(6px, -11px) rotate(-8deg); }
+      70% { transform: translate(2px, -3px) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes lambHopRight {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(-6px, -11px) rotate(8deg); }
+      70% { transform: translate(-2px, -3px) rotate(-4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes daisyPop {
+      0% { transform: scale(1) rotate(0deg); }
+      45% { transform: scale(1.28) rotate(14deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .cigarette-visual {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(250, 204, 21, 0.35);
+    }
+
+    .cig-filter {
+      background: linear-gradient(180deg, #e09f3e, #b87922);
+      width: 34px;
+      height: 26px;
+      border-right: 1px dashed rgba(60, 35, 5, 0.45);
+    }
+
+    .cig-paper {
+      background: linear-gradient(180deg, #fffdf7, #efe8d5);
+      color: #0f172a;
+      padding: 0 12px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .cig-ember {
+      background: linear-gradient(180deg, #ff6b4a, #dc2626);
+      width: 10px;
+      height: 26px;
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.85);
+    }
+
+    .meadow-caption {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(11, 18, 32, 0.68);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #162238; }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.22); }
+
+    .section-title { margin: 0 0 10px; font-size: 16px; color: var(--text); }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+    input {
+      width: 100%;
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .save-settings-row { margin-top: 10px; }
+    .save-settings-row button { width: 100%; }
+
+    .savings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .savings-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .savings-box .s-label { font-size: 12px; color: var(--muted); }
+    .savings-box .s-value { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .savings-box .s-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .log-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .del-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .del-btn:hover { color: var(--danger); background: rgba(248, 113, 113, 0.12); }
+
+    .history-list { display: grid; gap: 8px; }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: rgba(250, 204, 21, 0.16); color: var(--text); }
+    .badge-over { background: rgba(248, 113, 113, 0.18); color: var(--danger); }
+
+    .empty { color: var(--muted); font-size: 14px; margin: 0; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .settings-grid, .savings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card motivation-card">
+      <div class="motivation-top">
+        <span class="motivation-badge" id="motivationTitle">GÜNÜN MOTİVASYONU</span>
+        <button class="small-btn" id="newQuoteBtn" type="button">Yeni Söz</button>
+      </div>
+      <p class="motivation-text" id="motivationText"></p>
+    </div>
+
+    <div class="card">
+      <div class="top-row">
+        <div>
+          <h1>Sigara Azaltma Takibi</h1>
+          <p class="subtitle">Günlük sınırını koru, aradaki süreyi uzat, birikimini gör.</p>
+        </div>
+        <div class="date-pill" id="todayLabel"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Bugün İçilen</div>
+          <div class="value" id="todayCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Günlük Limit</div>
+          <div class="value" id="dailyLimitDisplay">10</div>
+        </div>
+        <div class="stat">
+          <div class="label">Kalan Hak</div>
+          <div class="value" id="remainingDisplay">10</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="cooldown-box">
+        <div>
+          <div class="cooldown-label" id="cooldownStatusText">Bekleme süresi durumu</div>
+          <div class="note" style="margin:2px 0 0;">Son kayıttan sonra önerilen bekleme sayacı</div>
+        </div>
+        <div class="cooldown-timer" id="cooldownTimer">--:--</div>
+      </div>
+
+      <div class="actions">
+        <button class="meadow-btn" id="addCigBtn" type="button" aria-label="+1 Sigara Kaydet">
+          <svg class="meadow-svg" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,96 Q150,82 300,96 T600,96 L600,130 L0,130 Z" fill="#1b5e3a" opacity="0.75" />
+            <path d="M0,108 Q160,96 320,108 T600,108 L600,130 L0,130 Z" fill="#14472c" />
+            <g class="daisy-group daisy-pop" transform="translate(88, 36)">
+              <circle cx="0" cy="-9" r="5" fill="#fef9c3" />
+              <circle cx="8.5" cy="-3" r="5" fill="#fef9c3" />
+              <circle cx="5.5" cy="7.5" r="5" fill="#fef9c3" />
+              <circle cx="-5.5" cy="7.5" r="5" fill="#fef9c3" />
+              <circle cx="-8.5" cy="-3" r="5" fill="#fef9c3" />
+              <circle cx="0" cy="0" r="4.5" fill="#facc15" />
+            </g>
+            <g class="daisy-group daisy-pop" transform="translate(512, 36)">
+              <circle cx="0" cy="-9" r="5" fill="#fef9c3" />
+              <circle cx="8.5" cy="-3" r="5" fill="#fef9c3" />
+              <circle cx="5.5" cy="7.5" r="5" fill="#fef9c3" />
+              <circle cx="-5.5" cy="7.5" r="5" fill="#fef9c3" />
+              <circle cx="-8.5" cy="-3" r="5" fill="#fef9c3" />
+              <circle cx="0" cy="0" r="4.5" fill="#facc15" />
+            </g>
+            <g class="lamb-group lamb-left" transform="translate(46, 62)">
+              <line x1="-10" y1="26" x2="-10" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="-3" y1="27" x2="-3" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="8" y1="27" x2="8" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="15" y1="26" x2="15" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <circle cx="-11" cy="15" r="10" fill="#f8fafc" />
+              <circle cx="-2" cy="12" r="11" fill="#ffffff" />
+              <circle cx="8" cy="13" r="11" fill="#f8fafc" />
+              <circle cx="16" cy="16" r="9" fill="#f1f5f9" />
+              <circle cx="2" cy="20" r="10" fill="#ffffff" />
+              <ellipse cx="26" cy="14" rx="8.5" ry="6.5" fill="#334155" />
+              <ellipse cx="21" cy="9" rx="4.5" ry="2.5" transform="rotate(-25 21 9)" fill="#1e293b" />
+              <circle cx="28.5" cy="12.5" r="1.4" fill="#facc15" />
+            </g>
+            <g class="lamb-group lamb-right" transform="translate(554, 62) scale(-1, 1)">
+              <line x1="-10" y1="26" x2="-10" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="-3" y1="27" x2="-3" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="8" y1="27" x2="8" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <line x1="15" y1="26" x2="15" y2="36" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <circle cx="-11" cy="15" r="10" fill="#f8fafc" />
+              <circle cx="-2" cy="12" r="11" fill="#ffffff" />
+              <circle cx="8" cy="13" r="11" fill="#f8fafc" />
+              <circle cx="16" cy="16" r="9" fill="#f1f5f9" />
+              <circle cx="2" cy="20" r="10" fill="#ffffff" />
+              <ellipse cx="26" cy="14" rx="8.5" ry="6.5" fill="#334155" />
+              <ellipse cx="21" cy="9" rx="4.5" ry="2.5" transform="rotate(-25 21 9)" fill="#1e293b" />
+              <circle cx="28.5" cy="12.5" r="1.4" fill="#facc15" />
+            </g>
+          </svg>
+
+          <span class="cigarette-visual">
+            <span class="cig-filter"></span>
+            <span class="cig-paper">+1 Sigara Kaydet</span>
+            <span class="cig-ember"></span>
+          </span>
+          <span class="meadow-caption">Kaydetmek için sigaraya dokun</span>
+        </button>
+
+        <div class="secondary-actions">
+          <button class="btn-secondary" id="undoBtn" type="button">Son Kaydı Geri Al</button>
+          <button class="btn-danger" id="resetDayBtn" type="button">Bugünü Sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Kazanç ve Birikim Özeti</h2>
+      <div class="savings-grid">
+        <div class="savings-box">
+          <div class="s-label">İçilmeyen Sigara (Toplam)</div>
+          <div class="s-value" id="avoidedCigCount">0</div>
+          <div class="s-sub" id="avoidedCigSub">Bugün kalan hak: 0</div>
+        </div>
+        <div class="savings-box">
+          <div class="s-label">Biriken Para</div>
+          <div class="s-value" id="savedMoneyDisplay">0,00 ₺</div>
+          <div class="s-sub" id="unitPriceSub">Dal başı: 0,00 ₺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Hedef, Bekleme ve Paket Ayarları</h2>
+      <div class="settings-grid">
+        <div>
+          <label for="dailyLimitInput">Günlük Sigara Limiti</label>
+          <input id="dailyLimitInput" type="number" min="1" max="100" value="10" />
+        </div>
+        <div>
+          <label for="cooldownInput">Bekleme Süresi (Dakika)</label>
+          <input id="cooldownInput" type="number" min="0" max="720" value="45" />
+        </div>
+        <div>
+          <label for="packPriceInput">Paket Fiyatı (₺)</label>
+          <input id="packPriceInput" type="number" min="1" step="0.5" value="80" />
+        </div>
+        <div>
+          <label for="packCountInput">Paketteki Sigara Adedi</label>
+          <input id="packCountInput" type="number" min="1" max="100" value="20" />
+        </div>
+      </div>
+      <div class="save-settings-row">
+        <button class="btn-secondary" id="saveSettingsBtn" type="button">Ayarları Kaydet</button>
+      </div>
+      <p class="note">Veriler tarayıcı hafızasında (<code>localStorage</code>) saklanır. Limite göre içilmeyen her dal kazanç olarak hesaplanır.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Yedekleme ve Geri Yükleme</h2>
+      <div class="secondary-actions">
+        <button class="btn-secondary" id="exportBtn" type="button">Yedek İndir (JSON)</button>
+        <button class="btn-secondary" id="importBtn" type="button">Yedek Yükle</button>
+        <input id="importFileInput" type="file" accept="application/json,.json" style="display:none;" />
+      </div>
+      <p class="note" id="backupStatus">İstersen verilerini JSON dosyası olarak indirip başka bir cihazda geri yükleyebilirsin.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Bugünkü Saat Kayıtları</h2>
+      <ul class="log-list" id="todayLogList"></ul>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Geçmiş Günler</h2>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "sigara_azaltma_takip_v1";
+
+    const QUOTES = {
+      general: [
+        "Sigarayı azaltmak bir yarış değil, kendi ritmini kurma süreci. Bugün dün olduğundan biraz daha bilinçliysen yoldasın.",
+        "Her ertelediğin sigara, ciğerlerine açılan temiz bir pencere ve cebinde kalan fazladan bir miktar demek.",
+        "İstek aniden gelir ama kalıcı değildir. Derin bir nefes al, su iç ve o birkaç dakikanın geçmesine izin ver.",
+        "Kontrol sende. Küçük adımlar, büyük bırakmaların en sağlam temelidir."
+      ],
+      logged: [
+        "Kayıt alındı. Kendine kızmak yerine şimdi bir bardak su iç ve sonraki adımı bilinçli at.",
+        "Bir sigara daha geride kaldı. Her farkındalık, kontrolün yeniden sende olduğunu gösterir.",
+        "Şimdi bekleme süren başladı. İsteğin ilk dalgası genelde birkaç dakika içinde yumuşar.",
+        "Dürüstçe kaydetmen bile büyük bir adım. Kendini saklamadan takip etmek seni güçlendirir."
+      ],
+      limitReached: [
+        "Bugünkü günlük limitine ulaştın. Bugün burada durmak, yarınki kendine vereceğin en güzel hediye olur.",
+        "Günlük sınır doldu. Kalan saatlerde bir sigara daha es geçersen büyük bir zafer kazanırsın."
+      ],
+      overLimit: [
+        "Sınırın biraz üzerine çıkılmış olabilir ama tek bir an tüm süreci silmez. Bir sonraki sigarayı olabildiğince ertele.",
+        "Bugün biraz zor geçmiş olabilir; yarın yeni bir gün ve elinde yepyeni bir başlangıç var."
+      ]
+    };
+
+    function getDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("tr-TR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatTime(isoString) {
+      const dt = new Date(isoString);
+      return dt.toLocaleTimeString("tr-TR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function formatTL(amount) {
+      return amount.toLocaleString("tr-TR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " ₺";
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          dailyLimit: 10,
+          cooldownMinutes: 45,
+          packPrice: 80,
+          packCount: 20
+        },
+        days: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          settings: {
+            dailyLimit: Number(parsed.settings?.dailyLimit) > 0 ? Number(parsed.settings.dailyLimit) : 10,
+            cooldownMinutes: Number(parsed.settings?.cooldownMinutes) >= 0 ? Number(parsed.settings.cooldownMinutes) : 45,
+            packPrice: Number(parsed.settings?.packPrice) > 0 ? Number(parsed.settings.packPrice) : 80,
+            packCount: Number(parsed.settings?.packCount) > 0 ? Number(parsed.settings.packCount) : 20
+          },
+          days: parsed.days && typeof parsed.days === "object" ? parsed.days : {}
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+    let currentMotivation = {
+      title: "GÜNÜN MOTİVASYONU",
+      text: QUOTES.general[Math.floor(Math.random() * QUOTES.general.length)]
+    };
+
+    function setMotivation(category, customTitle = null) {
+      const pool = QUOTES[category] || QUOTES.general;
+      const current = currentMotivation.text;
+      const candidates = pool.length > 1 ? pool.filter((q) => q !== current) : pool;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+
+      const titles = {
+        general: "GÜNÜN MOTİVASYONU",
+        logged: "KAYIT SONRASI NOT",
+        limitReached: "GÜNLÜK SINIR UYARISI",
+        overLimit: "DESTEK NOTU"
+      };
+
+      currentMotivation = {
+        title: customTitle || titles[category] || "MOTİVASYON",
+        text: picked
+      };
+      renderMotivation();
+    }
+
+    function renderMotivation() {
+      document.getElementById("motivationTitle").textContent = currentMotivation.title;
+      document.getElementById("motivationText").textContent = currentMotivation.text;
+    }
+
+    function ensureDay(dateKey) {
+      if (!state.days[dateKey]) {
+        state.days[dateKey] = {
+          limit: state.settings.dailyLimit,
+          entries: []
+        };
+      }
+      return state.days[dateKey];
+    }
+
+    function getAllTimestamps() {
+      const list = [];
+      Object.values(state.days).forEach((day) => {
+        (day.entries || []).forEach((item) => {
+          const ts = new Date(item.time).getTime();
+          if (!Number.isNaN(ts)) list.push(ts);
+        });
+      });
+      return list.sort((a, b) => b - a);
+    }
+
+    function triggerMeadowCelebration() {
+      const btn = document.getElementById("addCigBtn");
+      btn.classList.remove("celebrate");
+      void btn.offsetWidth;
+      btn.classList.add("celebrate");
+      setTimeout(() => {
+        btn.classList.remove("celebrate");
+      }, 800);
+    }
+
+    function calculateSavings(todayKey, todayDay) {
+      const todayLimit = Math.max(1, Number(todayDay.limit) || state.settings.dailyLimit);
+      const todayCount = todayDay.entries.length;
+      const todayRemaining = Math.max(0, todayLimit - todayCount);
+
+      let pastAvoided = 0;
+      Object.entries(state.days).forEach(([key, day]) => {
+        if (key === todayKey) return;
+        const lim = Math.max(1, Number(day.limit) || state.settings.dailyLimit);
+        const cnt = (day.entries || []).length;
+        if (cnt < lim) {
+          pastAvoided += (lim - cnt);
+        }
+      });
+
+      const totalAvoided = pastAvoided + todayRemaining;
+      const packPrice = Math.max(0.5, Number(state.settings.packPrice) || 80);
+      const packCount = Math.max(1, Number(state.settings.packCount) || 20);
+      const unitPrice = packPrice / packCount;
+      const savedMoney = totalAvoided * unitPrice;
+
+      return { totalAvoided, todayRemaining, unitPrice, savedMoney };
+    }
+
+    function renderAll() {
+      const todayKey = getDateKey();
+      const todayDay = ensureDay(todayKey);
+      const count = todayDay.entries.length;
+      const limit = Math.max(1, Number(todayDay.limit) || state.settings.dailyLimit);
+      const remaining = limit - count;
+
+      document.getElementById("todayLabel").textContent = formatDisplayDate(todayKey);
+      document.getElementById("todayCount").textContent = count;
+      document.getElementById("dailyLimitDisplay").textContent = limit;
+
+      const remEl = document.getElementById("remainingDisplay");
+      remEl.textContent = remaining >= 0 ? remaining : `-${Math.abs(remaining)}`;
+      remEl.style.color = remaining > 2 ? "#facc15" : remaining >= 0 ? "#fbbf24" : "#f87171";
+
+      const pct = Math.min(100, Math.round((count / limit) * 100));
+      const bar = document.getElementById("progressBar");
+      bar.style.width = `${pct}%`;
+      bar.style.backgroundColor = count <= limit ? "#eab308" : "#f87171";
+
+      const savings = calculateSavings(todayKey, todayDay);
+      document.getElementById("avoidedCigCount").textContent = savings.totalAvoided;
+      document.getElementById("avoidedCigSub").textContent = `Bugün kalan hak: ${savings.todayRemaining}`;
+      document.getElementById("savedMoneyDisplay").textContent = formatTL(savings.savedMoney);
+      document.getElementById("unitPriceSub").textContent = `Dal başı: ${formatTL(savings.unitPrice)}`;
+
+      document.getElementById("dailyLimitInput").value = state.settings.dailyLimit;
+      document.getElementById("cooldownInput").value = state.settings.cooldownMinutes;
+      document.getElementById("packPriceInput").value = state.settings.packPrice;
+      document.getElementById("packCountInput").value = state.settings.packCount;
+
+      renderMotivation();
+      renderCooldown();
+      renderTodayLogs(todayDay);
+      renderHistory(todayKey);
+    }
+
+    function renderCooldown() {
+      const timerEl = document.getElementById("cooldownTimer");
+      const statusEl = document.getElementById("cooldownStatusText");
+      const cooldownSec = Math.max(0, Number(state.settings.cooldownMinutes) || 0) * 60;
+      const timestamps = getAllTimestamps();
+
+      if (cooldownSec === 0 || timestamps.length === 0) {
+        statusEl.textContent = timestamps.length === 0 ? "Henüz kayıt yok" : "Bekleme süresi kapalı";
+        timerEl.textContent = "Hazır";
+        timerEl.style.color = "#facc15";
+        return;
+      }
+
+      const lastTs = timestamps[0];
+      const targetTs = lastTs + cooldownSec * 1000;
+      const diffSec = Math.ceil((targetTs - Date.now()) / 1000);
+
+      if (diffSec <= 0) {
+        statusEl.textContent = "Önerilen bekleme süresi tamamlandı";
+        timerEl.textContent = "00:00";
+        timerEl.style.color = "#facc15";
+      } else {
+        const mins = Math.floor(diffSec / 60);
+        const secs = diffSec % 60;
+        statusEl.textContent = `Son kayıttan beri geçen süreyi koru (${state.settings.cooldownMinutes} dk hedef)`;
+        timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        timerEl.style.color = "#fbbf24";
+      }
+    }
+
+    function renderTodayLogs(todayDay) {
+      const listEl = document.getElementById("todayLogList");
+      listEl.innerHTML = "";
+
+      if (!todayDay.entries.length) {
+        listEl.innerHTML = `<p class="empty">Bugün henüz sigara kaydı girilmedi.</p>`;
+        return;
+      }
+
+      [...todayDay.entries].reverse().forEach((entry, revIdx) => {
+        const originalIndex = todayDay.entries.length - 1 - revIdx;
+        const li = document.createElement("li");
+        li.className = "log-item";
+        li.innerHTML = `
+          <span><strong>#${originalIndex + 1}</strong> · ${formatTime(entry.time)}</span>
+          <button class="del-btn" title="Kaydı sil" aria-label="Kaydı sil">✕</button>
+        `;
+        li.querySelector(".del-btn").addEventListener("click", () => {
+          todayDay.entries.splice(originalIndex, 1);
+          saveState();
+          renderAll();
+        });
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderHistory(todayKey) {
+      const histEl = document.getElementById("historyList");
+      histEl.innerHTML = "";
+
+      const pastKeys = Object.keys(state.days)
+        .filter((k) => k !== todayKey)
+        .sort((a, b) => b.localeCompare(a));
+
+      if (!pastKeys.length) {
+        histEl.innerHTML = `<p class="empty">Henüz geçmiş gün kaydı bulunmuyor.</p>`;
+        return;
+      }
+
+      pastKeys.forEach((key) => {
+        const day = state.days[key];
+        const cnt = (day.entries || []).length;
+        const lim = Number(day.limit) || state.settings.dailyLimit;
+        const within = cnt <= lim;
+
+        const row = document.createElement("div");
+        row.className = "history-row";
+        row.innerHTML = `
+          <div>
+            <strong>${formatDisplayDate(key)}</strong>
+            <div class="note" style="margin:2px 0 0;">${cnt} / ${lim} adet</div>
+          </div>
+          <span class="badge ${within ? "badge-ok" : "badge-over"}">
+            ${within ? "Limit içinde" : `${cnt - lim} fazla`}
+          </span>
+        `;
+        histEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("addCigBtn").addEventListener("click", () => {
+      const todayKey = getDateKey();
+      const todayDay = ensureDay(todayKey);
+      const limit = Math.max(1, Number(todayDay.limit) || state.settings.dailyLimit);
+
+      todayDay.entries.push({ time: new Date().toISOString() });
+      saveState();
+      triggerMeadowCelebration();
+
+      const newCount = todayDay.entries.length;
+      if (newCount === limit) {
+        setMotivation("limitReached");
+      } else if (newCount > limit) {
+        setMotivation("overLimit");
+      } else {
+        setMotivation("logged");
+      }
+
+      renderAll();
+    });
+
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      const todayKey = getDateKey();
+      const todayDay = ensureDay(todayKey);
+      if (!todayDay.entries.length) return;
+      todayDay.entries.pop();
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("resetDayBtn").addEventListener("click", () => {
+      const todayKey = getDateKey();
+      const todayDay = ensureDay(todayKey);
+      if (!todayDay.entries.length) return;
+      if (confirm("Bugünkü tüm sigara kayıtlarını sıfırlamak istediğine emin misin?")) {
+        todayDay.entries = [];
+        saveState();
+        setMotivation("general", "TEMİZ SAYFA");
+        renderAll();
+      }
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const limitVal = parseInt(document.getElementById("dailyLimitInput").value, 10);
+      const cooldownVal = parseInt(document.getElementById("cooldownInput").value, 10);
+      const packPriceVal = parseFloat(document.getElementById("packPriceInput").value);
+      const packCountVal = parseInt(document.getElementById("packCountInput").value, 10);
+
+      state.settings.dailyLimit = Number.isNaN(limitVal) || limitVal < 1 ? 10 : Math.min(100, limitVal);
+      state.settings.cooldownMinutes = Number.isNaN(cooldownVal) || cooldownVal < 0 ? 45 : Math.min(720, cooldownVal);
+      state.settings.packPrice = Number.isNaN(packPriceVal) || packPriceVal <= 0 ? 80 : packPriceVal;
+      state.settings.packCount = Number.isNaN(packCountVal) || packCountVal < 1 ? 20 : Math.min(100, packCountVal);
+
+      const todayKey = getDateKey();
+      ensureDay(todayKey).limit = state.settings.dailyLimit;
+
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("newQuoteBtn").addEventListener("click", () => {
+      setMotivation("general", "MOTİVASYON MOLASI");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const backupData = {
+        app: "sigara-azaltma-takibi",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        days: state.days
+      };
+      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sigara-takip-yedek-${getDateKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupStatus").textContent = `Yedek indirildi (${getDateKey()}).`;
+    });
+
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (!parsed || typeof parsed !== "object" || !parsed.days || typeof parsed.days !== "object") {
+            throw new Error("Geçersiz yedek formatı");
+          }
+          state = {
+            settings: {
+              dailyLimit: Number(parsed.settings?.dailyLimit) > 0 ? Number(parsed.settings.dailyLimit) : 10,
+              cooldownMinutes: Number(parsed.settings?.cooldownMinutes) >= 0 ? Number(parsed.settings.cooldownMinutes) : 45,
+              packPrice: Number(parsed.settings?.packPrice) > 0 ? Number(parsed.settings.packPrice) : 80,
+              packCount: Number(parsed.settings?.packCount) > 0 ? Number(parsed.settings.packCount) : 20
+            },
+            days: parsed.days
+          };
+          saveState();
+          renderAll();
+          document.getElementById("backupStatus").textContent = "Yedek başarıyla geri yüklendi.";
+        } catch {
+          document.getElementById("backupStatus").textContent = "Dosya okunamadı: Geçerli bir JSON yedeği seç.";
+        } finally {
+          importFileInput.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+    setInterval(() => {
+      renderCooldown();
+      const todayKey = getDateKey();
+      if (!state.days[todayKey]) {
+        renderAll();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
